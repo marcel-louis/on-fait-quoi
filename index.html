@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>On fait quoi</title>
+<meta name="theme-color" content="#2b3fd6">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#2b3fd6;color:#fff;font-family:system-ui,sans-serif;
+ padding:calc(24px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom))}
+main{max-width:480px;margin:auto}
+h1{font-size:2.6rem;margin:0 0 20px;font-weight:900;letter-spacing:-.03em}
+#resultat{min-height:38vh;display:grid;place-items:center;text-align:center;padding:24px;
+ background:#ffd43b;color:#141a4a;border-radius:28px;font-size:2rem;font-weight:800;overflow-wrap:anywhere}
+button,input{font:inherit;border:0;border-radius:14px;padding:14px 18px}
+button{cursor:pointer;font-weight:700;background:#fff;color:#141a4a}
+button:disabled{opacity:.6}
+:focus-visible{outline:3px solid #ffd43b;outline-offset:2px}
+.grand{width:100%;margin:16px 0;font-size:1.3rem;padding:20px}
+details{margin-top:12px}
+summary{cursor:pointer;padding:10px 0;font-weight:700}
+form{display:flex;gap:8px}
+input{flex:1;min-width:0}
+ul{list-style:none;padding:0}
+li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #ffffff40}
+li button{padding:8px 12px;background:transparent;color:#fff}
+</style>
+</head>
+<body>
+<main>
+<h1>On fait quoi ?</h1>
+<div id="resultat" aria-live="polite">Appuie sur le bouton, le hasard décide.</div>
+<button id="tirer" class="grand">Choisir une activité</button>
+<details>
+<summary>Mes activités</summary>
+<form id="ajout">
+<input id="champ" placeholder="Nouvelle activité" aria-label="Nouvelle activité" maxlength="80" required>
+<button>Ajouter</button>
+</form>
+<ul id="liste"></ul>
+</details>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
