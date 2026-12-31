@@ -23,17 +23,31 @@ function afficher() {
 }
 const hasard = l => l[Math.floor(Math.random() * l.length)];
 
-$("tirer").onclick = () => {
+$("tirer_int").onclick = () => {
   if (!activites.length) { $("resultat").textContent = "La liste est vide : ajoute une activité."; return; }
   // évite de retomber deux fois de suite sur la même
   const autres = activites.filter(a => a !== dernier);
   const choix = hasard(autres.length ? autres : activites);
-  $("tirer").disabled = true;
+  $("tirer_int").disabled = true;
   let n = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 12;
   (function tourne() {
     if (n-- > 0) { $("resultat").textContent = hasard(activites); setTimeout(tourne, 80); return; }
     $("resultat").textContent = dernier = choix;
-    $("tirer").disabled = false;
+    $("tirer_int").disabled = false;
+    navigator.vibrate?.(60);
+  })();
+};
+$("tirer_ext").onclick = () => {
+  if (!activites.length) { $("resultat").textContent = "La liste est vide : ajoute une activité."; return; }
+  // évite de retomber deux fois de suite sur la même
+  const autres = activites.filter(a => a !== dernier);
+  const choix = hasard(autres.length ? autres : activites);
+  $("tirer_ext").disabled = true;
+  let n = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 12;
+  (function tourne() {
+    if (n-- > 0) { $("resultat").textContent = hasard(activites); setTimeout(tourne, 80); return; }
+    $("resultat").textContent = dernier = choix;
+    $("tirer_ext").disabled = false;
     navigator.vibrate?.(60);
   })();
 };
