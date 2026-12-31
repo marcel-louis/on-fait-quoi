@@ -8,19 +8,19 @@ const $ = id => document.getElementById(id);
 let activites_int = DEFAUT_INT, dernier = "";
 let activites_ext = DEFAUT_EXT, dernier = "";
 try {
-  const s = JSON.parse(localStorage.getItem("activites_int"));
-  if (Array.isArray(s)) activites_int = s;
-} catch (e) {}
+  const s_int = JSON.parse(localStorage.getItem("activites_int"));
+  if (Array.isArray(s_int)) activites_int = s_int;
+} catch (e_int) {}
 try {
-  const s = JSON.parse(localStorage.getItem("activites_ext"));
-  if (Array.isArray(s)) activites_ext = s;
-} catch (e) {}
+  const s_ext = JSON.parse(localStorage.getItem("activites_ext"));
+  if (Array.isArray(s_ext)) activites_ext = s_ext;
+} catch (e_ext) {}
 
 function sauver_int() {
-  try { localStorage.setItem("activites_int", JSON.stringify(activites_int)); } catch (e) {}
+  try { localStorage.setItem("activites_int", JSON.stringify(activites_int)); } catch (e_int) {}
 }
 function sauver_ext() {
-  try { localStorage.setItem("activites", JSON.stringify(activites_ext)); } catch (e) {}
+  try { localStorage.setItem("activites_ext", JSON.stringify(activites_ext)); } catch (e_ext) {}
 }
 function afficher_int() {
   $("liste").replaceChildren(...activites_int.map((a, i) => {
