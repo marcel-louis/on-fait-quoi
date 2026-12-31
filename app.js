@@ -5,8 +5,8 @@ const DEFAUT_EXT = ["Balade en forêt","Cinéma",
 "Tour à vélo","Visiter un musée","Pique-nique","Bowling",
 "Marché du coin","Séance de sport","Visiter un château"];
 const $ = id => document.getElementById(id);
-let activites_int = DEFAUT_INT, dernier = "";
-let activites_ext = DEFAUT_EXT, dernier = "";
+let activites_int = DEFAUT_INT, dernier_int = "";
+let activites_ext = DEFAUT_EXT, dernier_ext = "";
 try {
   const s_int = JSON.parse(localStorage.getItem("activites_int"));
   if (Array.isArray(s_int)) activites_int = s_int;
@@ -47,13 +47,13 @@ const hasard = l => l[Math.floor(Math.random() * l.length)];
 $("tirer_int").onclick = () => {
   if (!activites_int.length) { $("resultat").textContent = "La liste est vide : ajoute une activité."; return; }
   // évite de retomber deux fois de suite sur la même
-  const autres = activites_int.filter(a => a !== dernier);
+  const autres = activites_int.filter(a => a !== dernier_int);
   const choix = hasard(autres.length ? autres : activites_int);
   $("tirer_int").disabled = true;
   let n = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 12;
   (function tourne() {
     if (n-- > 0) { $("resultat").textContent = hasard(activites_int); setTimeout(tourne, 80); return; }
-    $("resultat").textContent = dernier = choix;
+    $("resultat").textContent = dernier_int = choix;
     $("tirer_int").disabled = false;
     navigator.vibrate?.(60);
   })();
@@ -61,13 +61,13 @@ $("tirer_int").onclick = () => {
 $("tirer_ext").onclick = () => {
   if (!activites_ext.length) { $("resultat").textContent = "La liste est vide : ajoute une activité."; return; }
   // évite de retomber deux fois de suite sur la même
-  const autres = activites_ext.filter(a => a !== dernier);
+  const autres = activites_ext.filter(a => a !== dernier_ext);
   const choix = hasard(autres.length ? autres : activites_ext);
   $("tirer_ext").disabled = true;
   let n = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 12;
   (function tourne() {
     if (n-- > 0) { $("resultat").textContent = hasard(activites_ext); setTimeout(tourne, 80); return; }
-    $("resultat").textContent = dernier = choix;
+    $("resultat").textContent = dernier_ext = choix;
     $("tirer_ext").disabled = false;
     navigator.vibrate?.(60);
   })();
