@@ -19,7 +19,7 @@ button,input{font:inherit;border:0;border-radius:14px;padding:14px 18px}
 button{cursor:pointer;font-weight:700;background:#fff;color:#141a4a}
 button:disabled{opacity:.6}
 :focus-visible{outline:3px solid #ffd43b;outline-offset:2px}
-.grand{width:100%;margin:16px 0;font-size:1.3rem;padding:20px}
+.grand{width:100%;margin:16px 0 0;font-size:1.3rem;padding:20px}
 details{margin-top:12px}
 summary{cursor:pointer;padding:10px 0;font-weight:700}
 form{display:flex;gap:8px}
@@ -32,24 +32,24 @@ li button{padding:8px 12px;background:transparent;color:#fff}
 <body>
 <main>
 <h1>On fait quoi ?</h1>
-<div id="resultat" aria-live="polite">Appuie sur le bouton ci-dessous, le hasard décidera.</div>
-<button id="tirer_int" class="grand">Choisir une activité à l'intérieur</button>
-<button id="tirer_ext" class="grand">Choisir une activité à l'extérieur</button>
+<div id="resultat" aria-live="polite">Appuie sur un bouton, le hasard décide.</div>
+<button class="grand" data-tirer="ext">🌳 Dehors</button>
+<button class="grand" data-tirer="int">🏠 Dedans</button>
 <details>
-<summary>Mes activités intérieures</summary>
-<form id="ajout_int">
-<input id="champ" placeholder="Nouvelle activité intérieure" aria-label="Nouvelle activité intérieure" maxlength="80" required>
+<summary>Activités extérieures</summary>
+<form data-ajout="ext">
+<input placeholder="Nouvelle activité" aria-label="Nouvelle activité : Activités extérieures" maxlength="80" required>
 <button>Ajouter</button>
 </form>
-<ul id="liste"></ul>
+<ul id="liste-ext"></ul>
 </details>
 <details>
-<summary>Mes activités extérieures</summary>
-<form id="ajout_ext">
-<input id="champ" placeholder="Nouvelle activité extérieure" aria-label="Nouvelle activité extérieure" maxlength="80" required>
+<summary>Activités intérieures</summary>
+<form data-ajout="int">
+<input placeholder="Nouvelle activité" aria-label="Nouvelle activité : Activités intérieures" maxlength="80" required>
 <button>Ajouter</button>
 </form>
-<ul id="liste"></ul>
+<ul id="liste-int"></ul>
 </details>
 </main>
 <script src="app.js"></script>

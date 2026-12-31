@@ -1,87 +1,57 @@
-const DEFAUT_INT = ["Soirée jeux de société","Cuisiner une nouvelle recette",
-"Lire au calme","Appeler un ami","Ranger un tiroir","Dessiner"];
-const DEFAUT_EXT = ["Balade en forêt","Cinéma","Tour à vélo","Visiter un musée","Pique-nique","Bowling",
-"Marché du coin","Séance de sport","Visiter un château"];
+const DEFAUT = {
+  ext: ["Balade en forêt","Tour à vélo","Pique-nique","Marché du coin","Séance de course à pied","Visiter un château","Pétanque","Jardinage"],
+  int: ["Soirée jeux de société","Cinéma","Cuisiner une nouvelle recette","Visiter un musée","Lire au calme","Bowling","Appeler un ami","Ranger un tiroir","Dessiner"]
+};
 const $ = id => document.getElementById(id);
-let activites_int = DEFAUT_INT, dernier_int = "";
-let activites_ext = DEFAUT_EXT, dernier_ext = "";
-try {
-  const s_int = JSON.parse(localStorage.getItem("activites_int"));
-  if (Array.isArray(s_int)) activites_int = s_int;
-} catch (e_int) {}
-try {
-  const s_ext = JSON.parse(localStorage.getItem("activites_ext"));
-  if (Array.isArray(s_ext)) activites_ext = s_ext;
-} catch (e_ext) {}
+const boutons = document.querySelectorAll("[data-tirer]");
+let listes = structuredClone(DEFAUT), dernier = "";
 
-function sauver_int() {
-  try { localStorage.setItem("activites_int", JSON.stringify(activites_int)); } catch (e_int) {}
+const lire = cle => { try { return JSON.parse(localStorage.getItem(cle)); } catch (e) { return null; } };
+function sauver() {
+  try { localStorage.setItem("listes", JSON.stringify(listes)); } catch (e) {}
 }
-function sauver_ext() {
-  try { localStorage.setItem("activites_ext", JSON.stringify(activites_ext)); } catch (e_ext) {}
+const stocke = lire("listes"), ancien = lire("activites");
+if (stocke && Array.isArray(stocke.ext) && Array.isArray(stocke.int)) listes = stocke;
+else if (Array.isArray(ancien)) {
+  // reprend les activités ajoutées dans la version à une seule liste
+  const anciennes = ["Séance de sport","Balade en forêt","Tour à vélo","Pique-nique","Marché du coin","Visiter un château"];
+  for (const a of ancien)
+    if (!anciennes.includes(a) && !DEFAUT.ext.includes(a) && !DEFAUT.int.includes(a)) listes.int.push(a);
+  sauver();
 }
-function afficher_int() {
-  $("liste_int").replaceChildren(...activites_int.map((a, i) => {
+
+function afficher(k) {
+  $("liste-" + k).replaceChildren(...listes[k].map((a, i) => {
     const li = document.createElement("li"), b = document.createElement("button");
     li.textContent = a;
     b.textContent = "Supprimer";
-    b.onclick = () => { activites_int = activites_int.filter((_, j) => j !== i); sauver_int(); afficher_int(); };
-    li.append(b);
-    return li;
-  }));
-}
-function afficher_ext() {
-  $("liste_ext").replaceChildren(...activites_ext.map((a, i) => {
-    const li = document.createElement("li"), b = document.createElement("button");
-    li.textContent = a;
-    b.textContent = "Supprimer";
-    b.onclick = () => { activites_ext = activites_ext.filter((_, j) => j !== i); sauver_ext(); afficher_ext(); };
+    b.onclick = () => { listes[k].splice(i, 1); sauver(); afficher(k); };
     li.append(b);
     return li;
   }));
 }
 const hasard = l => l[Math.floor(Math.random() * l.length)];
 
-$("tirer_int").onclick = () => {
-  if (!activites_int.length) { $("resultat_int").textContent = "La liste est vide : ajoute une activité."; return; }
-  // évite de retomber deux fois de suite sur la même
-  const autres_int = activites_int.filter(a => a !== dernier_int);
-  const choix_int = hasard(autres.length ? autres : activites_int);
-  $("tirer_int").disabled = true;
+boutons.forEach(bouton => bouton.onclick = () => {
+  const liste = [...listes[bouton.dataset.tirer]];
+  if (!liste.length) { $("resultat").textContent = "Cette liste est vide : ajoute une activité."; return; }
+  const autres = liste.filter(a => a !== dernier);
+  const choix = hasard(autres.length ? autres : liste);
+  boutons.forEach(b => b.disabled = true);
   let n = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 12;
-  (function tourne_int() {
-    if (n-- > 0) { $("resultat_int").textContent = hasard(activites_int); setTimeout(tourne_int, 80); return; }
-    $("resultat_int").textContent = dernier_int = choix_int;
-    $("tirer_int").disabled = false;
+  (function tourne() {
+    if (n-- > 0) { $("resultat").textContent = hasard(liste); setTimeout(tourne, 80); return; }
+    $("resultat").textContent = dernier = choix;
+    boutons.forEach(b => b.disabled = false);
     navigator.vibrate?.(60);
   })();
-};
-$("tirer_ext").onclick = () => {
-  if (!activites_ext.length) { $("resultat_ext").textContent = "La liste est vide : ajoute une activité."; return; }
-  // évite de retomber deux fois de suite sur la même
-  const autres_ext = activites_ext.filter(a => a !== dernier_ext);
-  const choix_ext = hasard(autres.length ? autres : activites_ext);
-  $("tirer_ext").disabled = true;
-  let n = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 12;
-  (function tourne_ext() {
-    if (n-- > 0) { $("resultat_ext").textContent = hasard(activites_ext); setTimeout(tourne_ext, 80); return; }
-    $("resultat_ext").textContent = dernier_ext = choix_ext;
-    $("tirer_ext").disabled = false;
-    navigator.vibrate?.(60);
-  })();
-};
-$("ajout_int").onsubmit = e => {
+});
+document.querySelectorAll("[data-ajout]").forEach(f => f.onsubmit = e => {
   e.preventDefault();
-  const v = $("champ_int").value.trim();
-  if (v) { activites_int = [...activites_int, v]; sauver_int(); afficher_int(); }
-  $("champ_int").value = "";
-};
-$("ajout_ext").onsubmit = e => {
-  e.preventDefault();
-  const v = $("champ_ext").value.trim();
-  if (v) { activites_ext = [...activites_ext, v]; sauver_ext(); afficher_ext(); }
-  $("champ_ext").value = "";
-};
-afficher_int();
-afficher_ext();
+  const k = f.dataset.ajout, champ = f.querySelector("input"), v = champ.value.trim();
+  if (v) { listes[k].push(v); sauver(); afficher(k); }
+  champ.value = "";
+});
+afficher("ext");
+afficher("int");
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
