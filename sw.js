@@ -1,5 +1,5 @@
 // Changer le numéro de version après chaque modification des fichiers
-const CACHE = "ofq-v2.3";
+const CACHE = "ofq-v2.4";
 const FICHIERS = ["./","index.html","app.js","manifest.webmanifest","icon-192.png","icon-512.png"];
 self.addEventListener("install", e => e.waitUntil(
   caches.open(CACHE).then(c => c.addAll(FICHIERS)).then(() => self.skipWaiting())));
