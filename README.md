@@ -1,2 +1,2 @@
-# on-fait-quoi.github.io
+# on-fait-quoi
 appli on-fait-quoi
